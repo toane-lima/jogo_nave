@@ -20,8 +20,9 @@ class Bala extends Entidade{
      * @param {number} l - a largura da bala no plano 2D em pixel.
      * @param {number} a - a altura da bala no plano 2D em pixel.
      * @param {number} velocidade - a velocidade de deslocamento em pixel da bala.
+     * @param {number} dano - energia retirada do alvo.
     */
-    constructor(x, y, l, a,velocidade, dano){
+    constructor(x, y, l, a,velocidade, dano = 20){
         super(x, y, l, a);
         this.#velocidade = velocidade;
         this.#dano = dano;

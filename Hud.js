@@ -1,24 +1,37 @@
-class Hud extends Entidade{
-      #cor;
-      #borda;
-      #texto;
-      #temTexto;  
-      constructor(x,y,l,a,cor,borda){
-        super(x,y,l,a);
-        this.#cor = cor;
-        this.#borda =borda;
-        this.#texto = "";
-        this.#temTexto = false;
-      }
-      show(){
-        fill(this.#cor);
-        super.show();
-        
-      }
-      getCor(){
-        return this.#cor;
-      }
-      setCor(c){
-        this.#cor = c;
-      }  
+class Hud extends Entidade {
+  #cor;
+  #borda;
+  #valor = 100;
+  #maximo = 100;
+
+  constructor(x, y, l, a, cor, borda) {
+    super(x, y, l, a);
+    this.#cor = cor;
+    this.#borda = borda;
+  }
+
+  atualizar(valor, maximo) {
+    this.#maximo = Math.max(1, maximo);
+    this.#valor = Math.max(0, Math.min(this.#maximo, valor));
+  }
+
+  show() {
+    const x = this.getPosX(), y = this.getPosY();
+    const l = this.getLargura(), a = this.getAltura();
+    push();
+    stroke(this.#borda);
+    fill('#263249');
+    rect(x, y, l, a, 4);
+    noStroke();
+    fill(this.#valor <= 30 ? '#f87171' : this.#cor);
+    if (this.#valor > 0) rect(x, y, l * this.#valor / this.#maximo, a, 4);
+    fill('white');
+    textSize(11);
+    textAlign(CENTER, CENTER);
+    text(`${this.#valor}/${this.#maximo}`, x + l / 2, y + a / 2);
+    pop();
+  }
+
+  getCor() { return this.#cor; }
+  setCor(c) { this.#cor = c; }
 }

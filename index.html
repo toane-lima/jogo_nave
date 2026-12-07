@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/p5.sound@0.4.2/dist/p5.sound.min.js"></script>
-    <!-- Includes the p5.collide2D addon library -->
-    <script defer src="https://unpkg.com/p5.collide2d"></script>
-    <script src="Entidade.js"></script>
-    <script src="Globais.js"></script>
-    <script src="Hud.js"></script>
-    <script src="Bala.js"></script>
-    <script src="Nave.js"></script>
-    <script src="Controles.js"></script>
-    <script src="Colisor.js"></script>
-    <link rel="stylesheet" type="text/css" href="style.css" />
-    <meta charset="utf-8" />
-  </head>
-  <body>
-    <main></main>
-    <script src="sketch.js"></script>
-  </body>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jogo da Nave — POO</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.js"></script>
+  <script src="Entidade.js"></script>
+  <script src="Globais.js"></script>
+  <script src="Hud.js"></script>
+  <script src="Bala.js"></script>
+  <script src="Nave.js"></script>
+  <script src="Controles.js"></script>
+  <script src="Colisor.js"></script>
+  <script src="Inimigo.js"></script>
+  <script src="InimigoEspecial.js"></script>
+  <script src="PowerUp.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Jogo da Nave</h1>
+    <div id="jogo"></div>
+    <button id="acao" onclick="iniciarJogo()" disabled>Carregando…</button>
+    <p>Setas para mover · Z para atirar · Enter para iniciar/reiniciar</p>
+  </main>
+  <script src="sketch.js"></script>
+</body>
 </html>

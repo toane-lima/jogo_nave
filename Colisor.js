@@ -1,18 +1,9 @@
-class Colisor{
-
-    constructor(){
-
-    }
-
-    static verificar(objeto, rival){
-        const bx = objeto.getPosX();
-        const by = objeto.getPosY();
-        const lb = objeto.getLargura();
-        const ab = objeto.getAltura();
-        const rx = rival.getPosX();
-        const ry = rival.getPosY();
-        const rl = rival.getLargura();
-        const ra = rival.getAltura();
-        return collideRectRect(bx, by, lb, ab, rx, ry, rl, ra);
-    }
+class Colisor {
+  // Colisão retangular (AABB), sem depender de uma biblioteca adicional.
+  static verificar(objeto, rival) {
+    return objeto.getPosX() < rival.getPosX() + rival.getLargura() &&
+      objeto.getPosX() + objeto.getLargura() > rival.getPosX() &&
+      objeto.getPosY() < rival.getPosY() + rival.getAltura() &&
+      objeto.getPosY() + objeto.getAltura() > rival.getPosY();
+  }
 }
