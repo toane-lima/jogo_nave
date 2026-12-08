@@ -61,6 +61,8 @@ let vencedor = null; // 1 ou 2: vencedor; 0: empate.
 
 // Progressão da partida: fases infinitas, dificuldade limitada à fase 8.
 const DURACAO_FASE = 15000;
+const VIDA_MAXIMA_GATO = 200;
+const RECUPERACAO_FASE = 0.5;
 let fase = 1;
 let inicioPartida = 0;
 
@@ -83,11 +85,21 @@ function ajustarDificuldade(inimigo, dificuldade) {
   inimigo.setCooldown(Math.round(cooldownBase * dificuldade.fatorCooldown));
 }
 
+// Garante pelo menos 50% de vida ao avançar de fase, sem reduzir a vida atual.
+function recuperarVidaNaFase(jogador, hud) {
+  if (!jogador || jogador.getEnergia() <= 0) return;
+  const minimo = Math.ceil(jogador.getEnergiaMaxima() * RECUPERACAO_FASE);
+  jogador.setEnergia(Math.max(jogador.getEnergia(), minimo));
+  if (hud) hud.atualizar(jogador.getEnergia(), jogador.getEnergiaMaxima());
+}
+
 function atualizarFase(agora) {
   const novaFase = 1 + Math.floor(Math.max(0, agora - inicioPartida) / DURACAO_FASE);
   if (novaFase <= fase) return;
 
   fase = novaFase;
+  recuperarVidaNaFase(n1, h1);
+  recuperarVidaNaFase(n2, h2);
   const dificuldade = dificuldadeDaFase();
   // Também aumenta a dificuldade dos inimigos que já estavam na tela.
   inimigos.forEach(inimigo => ajustarDificuldade(inimigo, dificuldade));
@@ -137,7 +149,7 @@ function iniciarJogo() {
   dadosControles.jogador2.tiro = teclaJ2;
   Controles.carregar(dadosControles);
   document.activeElement?.blur();
-  n1 = new Nave(width / 2 - 22, height - 65, 44, 44, 3.5, Globais.NORTE, 100);
+  n1 = new Nave(width / 2 - 22, height - 65, 44, 44, 3.5, Globais.NORTE, VIDA_MAXIMA_GATO);
   if (modoJogo === 2) {
     n2 = new Nave(
       width / 2 - 22,
@@ -146,7 +158,7 @@ function iniciarJogo() {
       44,
       3.5,
       Globais.SUL,
-      100
+      VIDA_MAXIMA_GATO
     );
   } else {
     n2 = null;
@@ -155,6 +167,8 @@ function iniciarJogo() {
   if (n2) n2.setPersonagem(gato2);
   h1 = new Hud(16, modoJogo === 2 ? 19 : 24, 146, 15, '#3e897a', '#ae9783');
   h2 = n2 ? new Hud(width - 162, 19, 146, 15, '#a26091', '#ae9783') : null;
+  h1.atualizar(n1.getEnergia(), n1.getEnergiaMaxima());
+  if (h2) h2.atualizar(n2.getEnergia(), n2.getEnergiaMaxima());
   inimigos = [];
   municao1 = [];
   municao2 = [];
@@ -526,7 +540,8 @@ function telaAbertura() {
   fill('#67576c'); textSize(11); text('Aspiradores', 137, 330); text('Cachorrões', 263, 330);
   mostrarSprite('peixe', 83, 367, 29); mostrarSprite('erva', 224, 367, 29);
   fill('#67576c'); textSize(11); text('+30 vida', 126, 367); text('Tiro rápido · 8s', 293, 367);
-  fill('#9b654b'); textSize(13); text('Nova fase a cada 15 segundos', width / 2, 410);
+  fill('#9b654b'); textSize(13); text('Nova fase a cada 15 segundos', width / 2, 401);
+  fill('#367b70'); textSize(11); text('200 de vida · recuperação até 50% por fase', width / 2, 420);
   fill('#403449'); textSize(12); text('Escolha seu gato e comece a batalha!', width / 2, 442);
   pop();
 }

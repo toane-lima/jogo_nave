@@ -23,9 +23,10 @@ class Hud extends Entidade {
     fill('#e7d8c7');
     rect(x, y, l, a, 4);
     noStroke();
-    fill(this.#valor <= 30 ? '#c95b65' : this.#cor);
-    if (this.#valor > 0) rect(x, y, l * this.#valor / this.#maximo, a, 4);
-    fill(this.#valor > 45 ? '#ffffff' : '#403449');
+    const proporcao = this.#valor / this.#maximo;
+    fill(proporcao <= 0.30 ? '#c95b65' : this.#cor);
+    if (this.#valor > 0) rect(x, y, l * proporcao, a, 4);
+    fill(proporcao > 0.45 ? '#ffffff' : '#403449');
     textSize(11);
     textAlign(CENTER, CENTER);
     text(`${this.#valor}/${this.#maximo}`, x + l / 2, y + a / 2);
