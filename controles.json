@@ -4,7 +4,7 @@
       "direita": "d",
       "cima": "w",
       "baixo": "s",
-      "tiro": "ShiftLeft"
+      "tiro": "KeyF"
     },
     "jogador1": {
       "esquerda": "ArrowLeft",
