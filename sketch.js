@@ -193,12 +193,27 @@ function telaGameOver() {
   pop();
 }
 
+function voltarAoInicio() {
+  estado = 'abertura';
+  atualizarBotao();
+}
+
 function atualizarBotao() {
   const botao = document.getElementById('acao');
+  const botaoVoltar = document.getElementById('voltarInicio');
+
   if (!botao) return;
+
   botao.disabled = !pronto;
   botao.hidden = estado === 'jogando';
-  botao.textContent = estado === 'gameOver' ? 'Jogar novamente' : 'Iniciar jogo';
+
+  botao.textContent = estado === 'gameOver'
+    ? 'Jogar novamente'
+    : 'Iniciar jogo';
+
+  if (botaoVoltar) {
+    botaoVoltar.hidden = estado !== 'gameOver';
+  }
 }
 
 function keyPressed(event) {
