@@ -11,6 +11,7 @@ class Bala extends Entidade{
      */
     #velocidade;
     #dano;
+    #visual = "rato";
 
     /**
      * Cria uma nova instância de Bala.
@@ -50,6 +51,9 @@ class Bala extends Entidade{
     foraDaTela() {
         return this.getPosY() < -this.getAltura() || this.getPosY() > height;
       }
+
+      setVisual(visual) { this.#visual = visual; }
+      getVisual() { return this.#visual; }
 
       setDano(d){
         this.#dano = d;

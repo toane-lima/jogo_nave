@@ -1,16 +1,4 @@
 {
-    "jogador2": {
-      "esquerda": "a",
-      "direita": "d",
-      "cima": "w",
-      "baixo": "s",
-      "tiro": "KeyF"
-    },
-    "jogador1": {
-      "esquerda": "ArrowLeft",
-      "direita": "ArrowRight",
-      "cima": "ArrowUp",
-      "baixo": "ArrowDown",
-      "tiro": "Space"
-    }
-  }
+  "jogador1": {"esquerda":"ArrowLeft","direita":"ArrowRight","cima":"ArrowUp","baixo":"ArrowDown","tiro":"Space"},
+  "jogador2": {"esquerda":"KeyA","direita":"KeyD","cima":"KeyW","baixo":"KeyS","tiro":"ShiftLeft"}
+}

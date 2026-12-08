@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Jogo da Nave — POO</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7eedf">
+  <title>Cat Battle — A batalha dos gatinhos</title>
+  <link rel="stylesheet" href="styles.css">
   <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.js"></script>
   <script src="Entidade.js"></script>
   <script src="Globais.js"></script>
@@ -18,28 +19,44 @@
   <script src="PowerUp.js"></script>
 </head>
 <body>
-  <main>
-    <h1>Jogo da Nave</h1>
-    <div id="jogo"></div>
-    <div id="selecaoModo">
-      <label for="modoJogo">Modo de jogo:</label>
-    
-      <select id="modoJogo">
-        <option value="1">1 Jogador</option>
-        <option value="2">2 Jogadores</option>
-      </select>
+  <main id="app" data-estado="abertura">
+    <header class="marca">
+      <div class="marca-icone" aria-hidden="true"><img src="assets/gato-laranja.png" alt=""></div>
+      <div><p class="eyebrow">CLUBE DOS GATINHOS</p><h1>Cat Battle<span>.</span></h1></div>
+      <span class="versao">V0.8</span>
+    </header>
+    <div class="layout">
+      <section id="selecaoModo" class="painel" aria-label="Configuração da partida">
+        <p class="eyebrow">PREPARE SUA EQUIPE</p>
+        <h2>Escolha seu gatinho</h2>
+        <p class="descricao">Defenda o quintal dos aspiradores e dos cachorrões!</p>
+        <label class="campo" for="modoJogo">Modo de jogo</label>
+        <select id="modoJogo" onchange="atualizarSelecao()">
+          <option value="1">1 jogador · contra a máquina</option>
+          <option value="2">2 jogadores · batalha local</option>
+        </select>
+        <div id="escolha1" class="escolha"><h3><span class="tag j1">J1</span> Jogador 1</h3><div id="gatos1" class="gatos" role="group" aria-label="Gato do jogador 1"></div></div>
+        <div id="escolha2" class="escolha" hidden><h3><span class="tag j2">J2</span> Jogador 2</h3><div id="gatos2" class="gatos" role="group" aria-label="Gato do jogador 2"></div>
+          <label for="teclaJ2" class="campo">Tecla de disparo do J2</label>
+          <select id="teclaJ2"><option value="ShiftLeft">Shift esquerdo</option><option value="KeyF">F (alternativa)</option></select>
+        </div>
+        <p class="nota">Todos os gatinhos têm a mesma vida e força. Escolha pelo seu favorito.</p>
+      </section>
+      <section class="arena" aria-label="Arena do jogo">
+        <div class="moldura"><div id="jogo"></div></div>
+        <div class="acoes">
+          <button id="acao" class="primario" onclick="iniciarJogo()" disabled>Carregando…</button>
+          <button id="voltarInicio" class="secundario" onclick="voltarAoInicio()" hidden>Voltar ao início</button>
+        </div>
+        <p id="mensagem" role="status" class="mensagem" hidden></p>
+      </section>
     </div>
-    <button id="acao" onclick="iniciarJogo()" disabled>Carregando…</button>
-    <button id="voltarInicio" onclick="voltarAoInicio()" hidden>
-      Voltar ao início
-    </button>
-    <p>
-      Jogador 1: Setas para mover · Espaço para atirar
-      <br>
-      Jogador 2: WASD para mover · F para atirar
-      <br>
-      Enter para iniciar/reiniciar
-    </p>
+    <section class="rodape" aria-label="Controles e bônus">
+      <div><span class="tag j1">J1</span> <kbd>↑</kbd> <kbd>←</kbd> <kbd>↓</kbd> <kbd>→</kbd> <span>·</span> <kbd>Espaço</kbd></div>
+      <div id="legendaJ2" hidden><span class="tag j2">J2</span> <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <span>·</span> <kbd id="legendaTiroJ2">Shift</kbd></div>
+      <div class="bonus-legenda"><img src="assets/peixe.png" alt="Peixe"> +30 vida <img src="assets/erva.png" alt="Erva de gato"> Tiro rápido · 8s</div>
+    </section>
+    <p class="credito">Projeto acadêmico de POO · Batalha local no mesmo teclado · Sem cadastro</p>
   </main>
   <script src="sketch.js"></script>
 </body>

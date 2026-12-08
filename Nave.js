@@ -1,5 +1,6 @@
 class Nave extends Entidade {
   #velocidade;
+  #personagem = "laranja";
   #mira;
   #energia;
   #energiaMaxima;
@@ -20,8 +21,9 @@ class Nave extends Entidade {
   }
 
   show() {
-    if (sprites.jogador) {
-      image(sprites.jogador, this.getPosX(), this.getPosY(), this.getLargura(), this.getAltura());
+    const sprite = sprites["gato-" + this.#personagem];
+    if (sprite) {
+      image(sprite, this.getPosX(), this.getPosY(), this.getLargura(), this.getAltura());
     } else {
       super.show();
     }
@@ -31,13 +33,15 @@ class Nave extends Entidade {
     const agora = millis();
     if (agora - this.#ultimoTiro < this.#cooldown) return null;
     this.#ultimoTiro = agora;
-    const larguraBala = 6, alturaBala = 15;
+    const larguraBala = 12, alturaBala = 17;
     const centroX = this.getPosX() + (this.getLargura() - larguraBala) / 2;
     // A direção da mira determina de qual lado a bala sai.
     const y = this.#mira.sentido < 0 ? this.getPosY() - alturaBala : this.getPosY() + this.getAltura();
     return new Bala(centroX, y, larguraBala, alturaBala, 7, 20);
   }
 
+  setPersonagem(id) { this.#personagem = id; }
+  getPersonagem() { return this.#personagem; }
   setVelocidade(v) { this.#velocidade = v; }
   getVelocidade() { return this.#velocidade; }
   setMira(m) { this.#mira = m; }

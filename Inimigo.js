@@ -31,7 +31,7 @@ class Inimigo extends Nave {
 
   atirar() {
     const bala = super.atirar();
-    if (bala) bala.setDano(10);
+    if (bala) { bala.setDano(10); bala.setVisual("poeira"); }
     return bala;
   }
 

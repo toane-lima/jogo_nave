@@ -22,17 +22,8 @@ class PowerUp extends Entidade {
   }
 
   show() {
-    push();
-    const vida = this.#tipo === PowerUp.VIDA;
-    stroke(vida ? '#86efac' : '#fde68a');
-    strokeWeight(2);
-    fill(vida ? '#166534' : '#92400e');
-    rect(this.getPosX(), this.getPosY(), this.getLargura(), this.getAltura(), 6);
-    noStroke();
-    fill('white');
-    textAlign(CENTER, CENTER);
-    textSize(19);
-    text(vida ? '+' : 'R', this.getPosX() + 12, this.getPosY() + 12);
-    pop();
+    const sprite = sprites[this.#tipo === PowerUp.VIDA ? 'peixe' : 'erva'];
+    if (sprite) image(sprite, this.getPosX(), this.getPosY(), this.getLargura(), this.getAltura());
+    else super.show();
   }
 }
