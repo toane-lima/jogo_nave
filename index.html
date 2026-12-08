@@ -21,11 +21,25 @@
   <main>
     <h1>Jogo da Nave</h1>
     <div id="jogo"></div>
+    <div id="selecaoModo">
+      <label for="modoJogo">Modo de jogo:</label>
+    
+      <select id="modoJogo">
+        <option value="1">1 Jogador</option>
+        <option value="2">2 Jogadores</option>
+      </select>
+    </div>
     <button id="acao" onclick="iniciarJogo()" disabled>Carregando…</button>
     <button id="voltarInicio" onclick="voltarAoInicio()" hidden>
       Voltar ao início
     </button>
-    <p>Setas para mover · Z para atirar · Enter para iniciar/reiniciar</p>
+    <p>
+      Jogador 1: Setas para mover · Espaço para atirar
+      <br>
+      Jogador 2: WASD para mover · Shift esquerdo para atirar
+      <br>
+      Enter para iniciar/reiniciar
+    </p>
   </main>
   <script src="sketch.js"></script>
 </body>

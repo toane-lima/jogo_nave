@@ -1,8 +1,13 @@
 // Estados: abertura -> jogando -> gameOver -> nova partida.
 let estado = 'abertura';
 let pronto = false;
-let n1, h1;
-let inimigos = [], municao1 = [], municao2 = [], powerUps = [];
+let modoJogo = 1;
+let n1, n2, h1;
+let inimigos = [],
+    municao1 = [],
+    municao2 = [],
+    municaoJogador2 = [],
+    powerUps = [];
 let sprites = {}, estrelas = [];
 let pontos = 0, abatidos = 0, totalInimigos = 0;
 let proximoInimigo = 0, fimTiroRapido = 0;
@@ -26,9 +31,30 @@ async function setup() {
 
 function iniciarJogo() {
   if (!pronto || estado === 'jogando') return;
+  if (estado === 'abertura') {
+    modoJogo = Number(document.getElementById('modoJogo').value);
+  }
+  console.log('Quantidade de jogadores:', modoJogo);
   n1 = new Nave(width / 2 - 22, height - 65, 44, 44, 3.5, Globais.NORTE, 100);
+  if (modoJogo === 2) {
+    n2 = new Nave(
+      width / 2 - 22,
+      55,
+      44,
+      44,
+      3.5,
+      Globais.SUL,
+      100
+    );
+  } else {
+    n2 = null;
+  }
   h1 = new Hud(16, 24, 146, 15, '#22c55e', '#64748b');
-  inimigos = []; municao1 = []; municao2 = []; powerUps = [];
+  inimigos = [];
+  municao1 = [];
+  municao2 = [];
+  municaoJogador2 = [];
+  powerUps = [];
   pontos = 0; abatidos = 0; totalInimigos = 0; fimTiroRapido = 0;
   criarInimigo(35, 68); criarInimigo(178, 105); criarInimigo(320, 65);
   proximoInimigo = millis() + 2200;
@@ -53,9 +79,16 @@ function draw() {
   atualizarJogo();
   if (estado === 'gameOver') { telaGameOver(); return; }
   n1.show();
+  if (modoJogo === 2 && n2) {
+    push();
+    tint(255, 150, 150);
+    n2.show();
+    pop();
+  }
   inimigos.forEach(i => i.show());
   municao1.forEach(b => desenharBala(b, '#67e8f9'));
   municao2.forEach(b => desenharBala(b, '#fb7185'));
+  municaoJogador2.forEach(b => desenharBala(b, '#fbbf24'));
   powerUps.forEach(p => p.show());
   desenharHud();
 }
@@ -67,6 +100,18 @@ function atualizarJogo() {
   }
   const cmd = Controles.lerJogador('jogador1');
   n1.mover(cmd);
+  if (modoJogo === 2 && n2) {
+    const cmd2 = Controles.lerJogador('jogador2');
+    n2.mover(cmd2);
+  
+    if (cmd2.tiro) {
+      const bala = n2.atirar();
+  
+      if (bala) {
+        municaoJogador2.push(bala);
+      }
+    }
+  }
   if (cmd.tiro) {
     const bala = n1.atirar();
     if (bala) municao1.push(bala);
@@ -90,31 +135,68 @@ function atualizarJogo() {
 }
 
 function removerMunicao() {
-  for (const [municao, sentido] of [[municao1, -1], [municao2, 1]]) {
+  for (const [municao, sentido] of [
+    [municao1, -1],
+    [municao2, 1],
+    [municaoJogador2, 1]
+  ]) {
     for (let i = municao.length - 1; i >= 0; i--) {
       municao[i].automover(sentido, 'y');
-      if (municao[i].foraDaTela()) municao.splice(i, 1);
+
+      if (municao[i].foraDaTela()) {
+        municao.splice(i, 1);
+      }
+    }
+  }
+}
+
+function colisaoBalasComInimigos(municao) {
+  for (let b = municao.length - 1; b >= 0; b--) {
+    for (let i = inimigos.length - 1; i >= 0; i--) {
+
+      if (!Colisor.verificar(municao[b], inimigos[i])) {
+        continue;
+      }
+
+      const alvo = inimigos[i];
+
+      alvo.setEnergia(
+        alvo.getEnergia() - municao[b].getDano()
+      );
+
+      municao.splice(b, 1);
+
+      if (alvo.getEnergia() === 0) {
+        pontos += alvo.getPontos();
+        abatidos++;
+
+        const tipo = abatidos % 2
+          ? PowerUp.VIDA
+          : PowerUp.TIRO_RAPIDO;
+
+        powerUps.push(
+          new PowerUp(
+            alvo.getPosX() + (alvo.getLargura() - 24) / 2,
+            alvo.getPosY(),
+            tipo
+          )
+        );
+
+        inimigos.splice(i, 1);
+      }
+
+      break;
     }
   }
 }
 
 function executaColisao() {
-  // Bala do jogador: uma bala só causa dano uma vez.
-  for (let b = municao1.length - 1; b >= 0; b--) {
-    for (let i = inimigos.length - 1; i >= 0; i--) {
-      if (!Colisor.verificar(municao1[b], inimigos[i])) continue;
-      const alvo = inimigos[i];
-      alvo.setEnergia(alvo.getEnergia() - municao1[b].getDano());
-      municao1.splice(b, 1);
-      if (alvo.getEnergia() === 0) {
-        pontos += alvo.getPontos(); abatidos++;
-        // Alterna os tipos, para ambos aparecerem durante a partida.
-        const tipo = abatidos % 2 ? PowerUp.VIDA : PowerUp.TIRO_RAPIDO;
-        powerUps.push(new PowerUp(alvo.getPosX() + (alvo.getLargura() - 24) / 2, alvo.getPosY(), tipo));
-        inimigos.splice(i, 1);
-      }
-      break;
-    }
+  // Colisão dos disparos do jogador 1.
+  colisaoBalasComInimigos(municao1);
+
+  // Colisão dos disparos do jogador 2.
+  if (modoJogo === 2 && n2) {
+    colisaoBalasComInimigos(municaoJogador2);
   }
   // Colisão da nave inimiga com o jogador.
   for (let i = inimigos.length - 1; i >= 0; i--) {
@@ -201,6 +283,7 @@ function voltarAoInicio() {
 function atualizarBotao() {
   const botao = document.getElementById('acao');
   const botaoVoltar = document.getElementById('voltarInicio');
+  const selecaoModo = document.getElementById('selecaoModo');
 
   if (!botao) return;
 
@@ -213,6 +296,10 @@ function atualizarBotao() {
 
   if (botaoVoltar) {
     botaoVoltar.hidden = estado !== 'gameOver';
+  }
+
+  if (selecaoModo) {
+    selecaoModo.hidden = estado !== 'abertura';
   }
 }
 
